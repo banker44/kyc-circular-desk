@@ -34,7 +34,15 @@ HERE = Path(__file__).parent
 KB = json.loads((HERE / "data" / "kyc_chunks.json").read_text(encoding="utf-8"))
 SOURCE, SOURCE_URL = KB["source"], KB["url"]
 CHUNKS = KB["chunks"]
+for _c in CHUNKS:  # drop footnote markers copied from the RBI web page, e.g. "6Highly Suspicious"
+    _c["text"] = re.sub(r"(?m)^\d(?=[A-Z][a-z])", "", _c["text"])
+    _c["title"] = re.sub(r"^\d(?=[A-Z][a-z])", "", _c["title"])
 BY_REF = {c["ref"]: c for c in CHUNKS}
+# Explanations and provisos are often where the decisive line sits, so each "Explanation N:" also gets its own reference
+for _c in list(CHUNKS):
+    for _m in re.finditer(r"Explanation (\d+):(.*?)(?=\nExplanation \d+:|\Z)", _c["text"], flags=re.S):
+        _ref = f"Para {_c['para']}, Explanation {_m.group(1)}"
+        BY_REF.setdefault(_ref, dict(_c, ref=_ref, text=("Explanation " + _m.group(1) + ":" + _m.group(2)).strip()))
 
 BOOK_TITLE = "Python for Bankers and Finance Professionals"
 BOOK_URL = "https://store.pothi.com/book/pushpraj-singh-python-bankers-finance-professionals/"
@@ -411,7 +419,7 @@ def route(text: str) -> Part:
     return p
 
 # ----------------------------------------------------------------------------- composing replies
-def excerpt(text: str, n: int = 700) -> str:
+def excerpt(text: str, n: int = 2400) -> str:
     text = re.sub(r"\n+", "\n", text).strip()
     if len(text) <= n:
         return text
@@ -422,6 +430,15 @@ def excerpt(text: str, n: int = 700) -> str:
 def resolve_ref(ref: str, query: str):
     if ref in BY_REF:
         return BY_REF[ref]
+    rm = re.match(r"Para (\d+)\((\d+)-(\d+)\)$", ref)   # a run of sub-clauses shown together, e.g. Para 28(1-3)
+    if rm:
+        n, a, b = int(rm.group(1)), int(rm.group(2)), int(rm.group(3))
+        parts = [BY_REF.get(f"Para {n}({i})") for i in range(a, b + 1)]
+        parts = [p for p in parts if p]
+        if parts:
+            intro = parts[0]["text"].split("\n(")[0] if parts[0]["text"].startswith(parts[-1]["text"].split("\n(")[0]) else ""
+            bodies = [p["text"][len(intro):].strip() if intro and p["text"].startswith(intro) else p["text"] for p in parts]
+            return dict(parts[0], ref=f"Para {n}({a})–({b})", text=(intro + "\n" if intro else "") + "\n".join(bodies))
     m = re.match(r"Para (\d+)$", ref)
     if m:
         n = int(m.group(1))
