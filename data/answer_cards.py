@@ -42,10 +42,14 @@ Each route has its own verification step: e-KYC authentication for Aadhaar, offl
  dict(id="aadhaar_mandatory", title="Is Aadhaar mandatory for KYC?",
   q=["is it true that aadhaar is compulsory for every account", "aadhaar compulsory for every account", "do we need to mask the aadhaar number", "redact aadhaar number on copy", "is aadhaar mandatory for kyc", "can the bank insist on aadhaar", "customer refuses aadhaar can we open account",
      "aadhaar compulsory for bank account", "account without aadhaar", "do i need aadhaar to open account"],
-  answer="""**No.** The Direction says plainly that the Aadhaar number is **not mandatory** for KYC. A customer must give it only if they want a benefit or subsidy under a scheme notified under section 7 of the Aadhaar Act; otherwise they may give it **voluntarily**. Any other OVD (passport, driving licence, voter ID, NREGA job card, NPR letter) works.
+  answer="""**No.** The Direction says it in so many words: *"Aadhaar number is not mandatory for purposes of KYC"* (Para 23, Explanation 4).
 
-Where a customer submits proof of possession of Aadhaar and authentication isn't needed, the bank must ensure the **Aadhaar number is redacted or blacked out**.""",
-  refs=["Para 23(1)"]),
+A customer **must** give the Aadhaar number only if they want a **benefit or subsidy** under a scheme notified under section 7 of the Aadhaar Act. Otherwise they **may** give it voluntarily.
+
+So a customer can complete KYC with **any other OVD**, such as a passport, driving licence, voter ID, NREGA job card or NPR letter, along with **PAN or Form 60** (Para 23).
+
+If a customer submits proof of possession of Aadhaar where authentication isn't needed, the bank must ensure the **customer redacts or blacks out the Aadhaar number** (Para 23, Explanation 1).""",
+  refs=["Para 23, Explanation 4", "Para 23, Explanation 1", "Para 23(1)"]),
 
  dict(id="pan_form60", title="PAN or Form 60",
   q=["is pan mandatory for opening account", "customer has no pan what to do", "what is form 60", "pan not available",
@@ -105,7 +109,7 @@ If the documents held are **not as per current CDD standards**, or their **valid
 - Balance at any time: **₹50,000** (government grants, welfare benefits and procurement payments are not counted against the balance limit)
 
 Conditions: a **self-attested photograph**; the designated officer certifies the signature or thumb impression made in their presence (for a **prisoner**, the jail officer-in-charge certifies). It is opened only at CBS-linked branches, **no foreign remittances** until full KYC, valid **12 months**, extendable by **12 more** if the holder shows they applied for an OVD.""",
-  refs=["Para 28", "Para 5 – definition of ‘Small Account’"]),
+  refs=["Para 28(1-3)", "Para 28(4)", "Para 5 – definition of ‘Small Account’"]),
 
  dict(id="otp_ekyc", title="Accounts opened with Aadhaar OTP e-KYC (non-face-to-face)",
   q=["aadhaar otp based ekyc account limits", "otp kyc account balance limit", "non face to face otp account conditions",
@@ -116,7 +120,7 @@ Conditions: a **self-attested photograph**; the designated officer certifies the
 - Loans: **term loans only**, total **≤ ₹60,000 a year**.
 - Full CDD (Para 23) or V-CIP must be done **within one year**; otherwise deposit accounts are **closed** and loan accounts get **no further debits**.
 - The customer declares no other OTP-based non-face-to-face account exists with any other RE.""",
-  refs=["Para 25(3)", "Para 25(6)"]),
+  refs=["Para 25(3-5)", "Para 25(6)"]),
 
  dict(id="vcip", title="Video KYC (V-CIP)",
   q=["what is video kyc", "what is v-cip", "can kyc be done on video call", "video based customer identification process",
@@ -273,7 +277,7 @@ Records must let any individual transaction be **reconstructed** (nature, amount
 - The bank decides within **7 days** of the explanation: remove the hold, or continue it and report to the **jurisdictional police**.
 - If no direction to continue comes from the police or another competent authority within **30 days**, the hold is removed on the **31st day**, provided the bank is satisfied with its EDD.
 - Complaints go to Nodal Officers and are resolved within **30 days**.""",
-  refs=["Para 5 – definition of ‘Money Mule Account’", "Para 68(4)", "Para 5 – definition of ‘Highly Suspicious account’", "Para 5 – definition of ‘Debit Hold’"]),
+  refs=["Para 68(2-4)", "Para 68(8)", "Para 5 – definition of ‘Money Mule Account’", "Para 5 – definition of ‘Highly Suspicious account’", "Para 5 – definition of ‘Debit Hold’"]),
 
  dict(id="str_ctr", title="Reporting to FIU-IND (STR / CTR)",
   q=["what is str", "suspicious transaction report", "cash transaction report", "reporting to fiu ind", "who files str",
@@ -381,7 +385,7 @@ There is no blanket exemption from KYC.""",
  dict(id="bc_ekyc", title="Biometric e-KYC by business correspondents",
   q=["can a business correspondent do biometric e-kyc", "bc agent ekyc", "aadhaar face authentication bank", "who can do biometric e kyc"],
   answer="""Yes. **A bank official, a business correspondent or a business facilitator** can perform **biometric-based e-KYC authentication, including Aadhaar Face Authentication** (Para 23, Explanation 2). BCs can also collect re-KYC self-declarations after biometric e-KYC, while the bank keeps the ultimate responsibility (Para 42(3)(iv)).""",
-  refs=["Para 23(6)", "Para 42(3)"]),
+  refs=["Para 23, Explanation 2", "Para 42(3)"]),
 
  dict(id="kyc_policy", title="The bank's KYC policy",
   q=["what is kyc policy and who approves it", "who approves the kyc policy", "elements of kyc policy", "what must a kyc policy contain"],
